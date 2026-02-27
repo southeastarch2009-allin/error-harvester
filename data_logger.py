@@ -1,8 +1,20 @@
 import os
 import csv
+import logging
 from datetime import datetime
 
-# 定义日志文件存放在 Obsidian 根目录
+# 配置独立日志器，避免循环导入
+logger = logging.getLogger('DataLogger')
+logger.setLevel(logging.INFO)
+
+# 配置文件处理器 - 写入专门的 CSV 日志文件
+csv_log_file = os.path.expanduser("~/my_first_script/data_logger.log")
+csv_handler = logging.FileHandler(csv_log_file)
+csv_handler.setLevel(logging.INFO)
+csv_handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+logger.addHandler(csv_handler)
+
+# 定义 CSV 文件存放在 Obsidian 根目录
 LOG_FILE = os.path.expanduser("~/Documents/Obsidian Vault/study_metrics.csv")
 
 # 统一的 CSV 表头格式
@@ -44,6 +56,9 @@ def record_session(note_name, model_name, is_mastered_input, subject="未知科�
                 model_name,
                 mastered_status
             ])
+
+        logger.info(f"记录学习日志: {note_name} | {subject} | {action_type} | {mastered_status}")
+
     except Exception as e:
-        # 即使写入失败，也只在后台静默报错，绝不阻断主程序
-        print(f"\n[系统提示] 日志模块未命中: {e}")
+        # 写入失败时记录到日志文件，不阻断主程序
+        logger.error(f"CSV 日志写入失败: {e}")
