@@ -3,16 +3,9 @@ import csv
 import logging
 from datetime import datetime
 
-# 配置独立日志器，避免循环导入
-logger = logging.getLogger('DataLogger')
-logger.setLevel(logging.INFO)
-
-# 配置文件处理器 - 写入专门的 CSV 日志文件
-csv_log_file = os.path.expanduser("~/my_first_script/data_logger.log")
-csv_handler = logging.FileHandler(csv_log_file)
-csv_handler.setLevel(logging.INFO)
-csv_handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
-logger.addHandler(csv_handler)
+# 使用全局统一日志器（与 core.py 保持一致）
+# 格式由 core.py 的 basicConfig 统一管理
+logger = logging.getLogger('ErrorHarvester')
 
 # 定义 CSV 文件存放在 Obsidian 根目录
 LOG_FILE = os.path.expanduser("~/Documents/Obsidian Vault/study_metrics.csv")

@@ -39,3 +39,7 @@ archive_v1.zip.backup
 # 临时文件
 *.tmp
 temp_*
+
+# 分析报告（可能包含敏感信息）
+*分析*.md
+*对比*.md

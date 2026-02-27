@@ -20,6 +20,7 @@ from PIL import Image
 from google import genai
 
 from config import get_config, Config
+from data_logger import record_session
 
 
 # 日志配置
@@ -212,6 +213,15 @@ class FileManager:
             # 6. 保存 Markdown
             md_path = self.save_markdown(markdown, subject, fid)
             logger.info(f"保存 Markdown: {md_path}")
+
+            # 7. 记录 CSV 日志
+            record_session(
+                note_name=md_path.name,
+                model_name=self.config.model.model_name,
+                is_mastered_input=False,
+                subject=subject,
+                action_type="Capture"
+            )
 
             return ProcessResult(
                 success=True,
