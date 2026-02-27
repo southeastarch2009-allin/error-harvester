@@ -44,8 +44,9 @@ class ModelConfig:
 
     @property
     def api_key(self) -> str:
-        # 兼容旧版本：允许硬编码fallback（仅用于开发环境）
-        return os.environ.get(self.api_key_env, "AIzaSyA2tMHKrWjVVGxTg_Y5dDKxUdUpDZGa_4U")
+        # 安全：仅从环境变量读取，不提供 fallback
+        # 未设置时返回空字符串，由 main.py 的 validate_api_key 拦截
+        return os.environ.get(self.api_key_env, "")
 
 
 @dataclass(frozen=True)
