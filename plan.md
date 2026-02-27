@@ -64,21 +64,24 @@
 ## 🚀 快速命令
 
 ```bash
-# 启动
-nohup python3 ~/my_first_script/error_question_harvester.py > ~/my_first_script/harvester.log 2>&1 &
+# 启动/重启（推荐方式）
+./restart_harvester.sh
 
-# 检查状态
-ps aux | grep error_question_harvester | grep -v grep
+# 或者使用 LaunchAgent 直接控制
+launchctl start com.user.errorharvester
+launchctl stop com.user.errorharvester
+launchctl list | grep errorharvester
 
-# 查看日志
-tail -f ~/my_first_script/harvester.log
+# 查看实时日志
+tail -f ~/my_first_script/errorharvester.log
+tail -f ~/my_first_script/data_logger.log
 
-# 停止
-pkill -f error_question_harvester.py
-
-# 重启
-pkill -f error_question_harvester.py && nohup python3 ~/my_first_script/error_question_harvester.py > ~/my_first_script/harvester.log 2>&1 &
+# 检查运行状态
+ps aux | grep "main.py" | grep -v grep
+launchctl list | grep errorharvester
 ```
+
+**注意：** LaunchAgent 已配置开机自启，无需手动启动。`./restart_harvester.sh` 用于手动重启服务。
 
 ---
 
