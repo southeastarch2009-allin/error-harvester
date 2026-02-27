@@ -1,0 +1,41 @@
+# 虚拟环境
+venv313/
+venv/
+env/
+__pycache__/
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 日志文件
+*.log
+*.err
+errorharvester.*
+
+# 环境变量
+.env
+.env.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 备份文件
+archive_v1.zip.backup
+*.bak
+
+# Obsidian
+.obsidian/
+
+# 临时文件
+*.tmp
+temp_*
